@@ -1,0 +1,350 @@
+:root{
+  --fundo: #f5f5f5;
+  --cartao: #ffffff;
+  --texto: #111827;
+  --secundaria: #6b7280;
+  --borda: #e5e7eb;
+  --botao: #111827;
+  --textoBotao: #ffffff;
+}
+
+.dark-mode{
+  --fundo: #0f172a;
+  --cartao: #111827;
+  --texto: #f9fafb;
+  --secundaria: #94a3b8;
+  --borda: #1e293b;
+  --botao: #f9fafb;
+  --textoBotao: #111827;
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  font-family: 'Inter', sans-serif;
+
+  background: var(--fundo);
+
+  color: var(--texto);
+
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px;
+
+  transition: 0.3s;
+}
+
+.caixaPrincipal{
+
+  width: 100%;
+  max-width: 850px;
+
+  background: var(--cartao);
+
+  border: 1px solid var(--borda);
+
+  border-radius: 24px;
+
+  padding: 30px;
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+}
+
+.cabecalho{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 30px;
+}
+
+.cabecalho h1{
+  font-size: 36px;
+}
+
+.cabecalho p{
+  color: var(--secundaria);
+
+  margin-top: 5px;
+}
+
+#botaoTema{
+  width: 40%;
+  height: 50px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: var(--botao);
+
+  color: var(--textoBotao);
+
+  cursor: pointer;
+
+  font-size: 18px;
+}
+
+.estatisticas{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.cartao{
+  border: 1px solid var(--borda);
+
+  border-radius: 18px;
+
+  padding: 20px;
+
+  text-align: center;
+}
+
+.cartao span{
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.cartao small{
+  display: block;
+
+  color: var(--secundaria);
+
+  margin-top: 5px;
+}
+
+.areaProgresso{
+  margin-bottom: 25px;
+}
+
+.barraFundo{
+  width: 100%;
+  height: 10px;
+
+  background: var(--borda);
+
+  border-radius: 999px;
+
+  overflow: hidden;
+}
+
+.barraProgresso{
+  width: 0%;
+  height: 100%;
+
+  background: #10b981;
+
+  transition: 0.3s;
+}
+
+.areaProgresso small{
+  display: block;
+
+  margin-top: 8px;
+
+  color: var(--secundaria);
+}
+
+.areaPesquisa{
+  margin-bottom: 20px;
+}
+
+.areaInput{
+  display: flex;
+  gap: 10px;
+
+  flex-wrap: wrap;
+
+  margin-bottom: 20px;
+}
+
+input,
+select{
+  padding: 12px;
+
+  border-radius: 14px;
+
+  border: 1px solid var(--borda);
+
+  background: transparent;
+
+  color: var(--texto);
+
+  outline: none;
+}
+
+#inputTarefa{
+  flex: 1;
+}
+
+button{
+  padding: 12px 18px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: var(--botao);
+
+  color: var(--textoBotao);
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+button:hover{
+  opacity: 0.9;
+}
+
+.botoesFiltro{
+  display: flex;
+  gap: 10px;
+
+  flex-wrap: wrap;
+
+  margin-bottom: 30px;
+}
+
+.secaoTarefas h2{
+  margin-bottom: 15px;
+
+  color: var(--secundaria);
+}
+
+ul{
+  list-style: none;
+}
+
+.tarefa{
+  border: 1px solid var(--borda);
+
+  border-radius: 18px;
+
+  padding: 18px;
+
+  margin-bottom: 15px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer{
+
+  from{
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+.infoTarefa{
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.infoTarefa small{
+  color: var(--secundaria);
+}
+
+.tarefaConcluida span{
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.botoesTarefa{
+  display: flex;
+  gap: 8px;
+}
+
+.botaoEditar{
+  background: #3b82f6;
+  color: white;
+}
+
+.botaoConcluir{
+  background: #10b981;
+  color: white;
+}
+
+.botaoDeletar{
+  background: #ef4444;
+  color: white;
+}
+
+.prioridade{
+  padding: 4px 10px;
+
+  border-radius: 999px;
+
+  width: fit-content;
+
+  font-size: 12px;
+}
+
+.alta{
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.media{
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.baixa{
+  background: #dcfce7;
+  color: #166534;
+}
+
+.mensagemVazia{
+  color: var(--secundaria);
+
+  margin-bottom: 20px;
+
+  display: none;
+}
+
+.atrasada{
+  border: 1px solid #ef4444;
+}
+
+@media(max-width: 700px){
+
+  .estatisticas{
+    grid-template-columns: 1fr;
+  }
+
+  .areaInput{
+    flex-direction: column;
+  }
+
+  .botoesFiltro{
+    flex-direction: column;
+  }
+
+}

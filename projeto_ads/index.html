@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#111827"
+  >
+
+  <title>Lista de Tarefas</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+</head>
+
+<body>
+
+  <div class="caixaPrincipal">
+
+    <div class="cabecalho">
+
+      <div>
+
+        <h1>Lista de Tarefas</h1>
+
+        <p>
+          Organize suas tarefas de forma simples e produtiva.
+        </p>
+
+      </div>
+
+      <button id="botaoTema">
+        DarkMode
+      </button>
+
+    </div>
+
+    <div class="estatisticas">
+
+      <div class="cartao">
+
+        <span id="totalTarefas">
+          0
+        </span>
+
+        <small>
+          Total de tarefas
+        </small>
+
+      </div>
+
+      <div class="cartao">
+
+        <span id="quantidadePendentes">
+          0
+        </span>
+
+        <small>
+          Pendentes
+        </small>
+
+      </div>
+
+      <div class="cartao">
+
+        <span id="quantidadeConcluidas">
+          0
+        </span>
+
+        <small>
+          Concluídas
+        </small>
+
+      </div>
+
+    </div>
+
+    <div class="areaProgresso">
+
+      <div class="barraFundo">
+
+        <div
+          class="barraProgresso"
+          id="barraProgresso"
+        ></div>
+
+      </div>
+
+      <small id="textoProgresso">
+        0% concluído
+      </small>
+
+    </div>
+
+    <div class="areaPesquisa">
+
+      <input
+        type="text"
+        id="pesquisaTarefa"
+        placeholder="Pesquisar tarefas..."
+      >
+
+    </div>
+
+    <div class="areaInput">
+
+      <input
+        type="text"
+        id="inputTarefa"
+        placeholder="Digite uma tarefa..."
+      >
+
+      <input
+        type="date"
+        id="dataTarefa"
+      >
+
+      <select id="prioridadeTarefa">
+
+        <option value="Baixa">
+          Baixa
+        </option>
+
+        <option value="Média">
+          Média
+        </option>
+
+        <option value="Alta">
+          Alta
+        </option>
+
+      </select>
+
+      <button onclick="adicionarTarefa()">
+        Nova tarefa
+      </button>
+
+    </div>
+
+    <div class="botoesFiltro">
+
+      <button onclick="filtrarTarefas('todas')">
+        Todas
+      </button>
+
+      <button onclick="filtrarTarefas('pendentes')">
+        Pendentes
+      </button>
+
+      <button onclick="filtrarTarefas('concluidas')">
+        Concluídas
+      </button>
+
+      <button onclick="limparConcluidas()">
+        Limpar concluídas
+      </button>
+
+    </div>
+
+    <div class="secaoTarefas">
+
+      <h2>Pendentes</h2>
+
+      <ul id="tarefasPendentes"></ul>
+
+      <div
+        class="mensagemVazia"
+        id="vazioPendentes"
+      >
+        Nenhuma tarefa pendente no momento.
+      </div>
+
+      <h2>Concluídas</h2>
+
+      <ul id="tarefasConcluidas"></ul>
+
+      <div
+        class="mensagemVazia"
+        id="vazioConcluidas"
+      >
+        Você ainda não concluiu nenhuma tarefa.
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
